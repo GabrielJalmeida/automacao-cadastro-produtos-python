@@ -1,162 +1,162 @@
-# 🤖 Automação de Cadastro de Produtos — Python + PyAutoGUI
+# 🤖 Product Registration Automation — Python + PyAutoGUI
 
-Projeto de automação de processos desenvolvido em **Python**, com o objetivo de automatizar o cadastro de produtos em um sistema web a partir de uma base de dados em formato CSV.
+Process automation project developed in **Python**, with the goal of automating product registration in a web system from a database in CSV format.
 
-O projeto simula uma situação comum dentro de empresas: uma grande quantidade de informações precisa ser cadastrada manualmente em um sistema, tornando o processo repetitivo, demorado e sujeito a erros humanos.
+The project simulates a common situation within companies: a large amount of information needs to be manually registered in a system, making the process repetitive, time-consuming and prone to human errors.
 
-Durante o desenvolvimento, foi criada uma automação capaz de abrir o navegador, acessar o sistema, realizar login, carregar uma base de produtos e preencher automaticamente os campos de cadastro, utilizando interação com mouse e teclado através da biblioteca **PyAutoGUI**.
+During development, an automation was created capable of opening the browser, accessing the system, logging in, loading a product database and automatically filling in the registration fields, using mouse and keyboard interaction through the **PyAutoGUI** library.
 
-A solução aplica conceitos de automação de tarefas, manipulação de dados e integração entre uma base estruturada e uma aplicação externa, seguindo um fluxo semelhante ao utilizado em processos de RPA (**Robotic Process Automation**).
+The solution applies concepts of task automation, data manipulation and integration between a structured database and an external application, following a flow similar to that used in RPA (**Robotic Process Automation**) processes.
 
-Este projeto faz parte da minha evolução na área de tecnologia, explorando Python aplicado a problemas reais de produtividade e automação de processos.
-
----
-
-## 🖼️ Preview do Projeto
-
-![Automação de Cadastro](imagens/automacao.gif)
+This project is part of my evolution in the technology field, exploring Python applied to real productivity and process automation problems.
 
 ---
 
-# 🎯 Objetivo
+## 🖼️ Project Preview
 
-Automatizar o processo de cadastro de produtos em um sistema web, eliminando a necessidade de preenchimento manual de cada registro.
-
-O objetivo principal foi desenvolver uma solução capaz de:
-
-* Abrir automaticamente o navegador
-* Acessar o sistema de cadastro
-* Realizar login
-* Ler informações de uma base de dados
-* Preencher os campos automaticamente
-* Enviar os registros para o sistema
-
-A automação reduz o tempo gasto em tarefas repetitivas e demonstra como Python pode ser utilizado para otimizar processos operacionais.
+![Registration Automation](imagens/automacao.gif)
 
 ---
 
-# 🗂️ Estrutura da base de dados
+# 🎯 Goal
 
-A automação utiliza um arquivo:
+Automate the product registration process in a web system, eliminating the need to manually fill in each record.
+
+The main goal was to develop a solution capable of:
+
+* Automatically opening the browser
+* Accessing the registration system
+* Logging in
+* Reading information from a database
+* Automatically filling in the fields
+* Submitting the records to the system
+
+The automation reduces the time spent on repetitive tasks and demonstrates how Python can be used to optimize operational processes.
+
+---
+
+# 🗂️ Database structure
+
+The automation uses a file:
 
 `produtos.csv`
 
-Com informações dos produtos que serão cadastrados no sistema.
+With information about the products that will be registered in the system.
 
-Principais campos utilizados:
+Main fields used:
 
-| Campo            | Descrição                       |
+| Field            | Description                       |
 | ---------------- | ------------------------------- |
-| `codigo`         | Código identificador do produto |
-| `marca`          | Marca do produto                |
-| `tipo`           | Tipo do produto                 |
-| `categoria`      | Categoria do produto            |
-| `preco_unitario` | Valor de venda do produto       |
-| `custo`          | Custo do produto                |
-| `obs`            | Observações adicionais          |
+| `codigo`         | Product identifier code         |
+| `marca`          | Product brand                   |
+| `tipo`           | Product type                    |
+| `categoria`      | Product category                |
+| `preco_unitario` | Product sale value              |
+| `custo`          | Product cost                    |
+| `obs`            | Additional observations         |
 
 ---
 
-# ⚙️ Funcionamento da automação
+# ⚙️ How the automation works
 
-O processo foi dividido em etapas para organizar o fluxo da automação.
+The process was divided into steps to organize the automation flow.
 
-## 🌐 Abertura e acesso ao sistema
+## 🌐 Opening and accessing the system
 
-A primeira etapa realiza:
+The first step performs:
 
-* Abertura do navegador Microsoft Edge
-* Acesso ao endereço do sistema
-* Aguardo do carregamento da página
-
----
-
-## 🔐 Processo de login
-
-A automação realiza o preenchimento automático das credenciais:
-
-* Usuário
-* Senha
-* Confirmação de acesso
-
-Utilizando comandos de teclado através do PyAutoGUI.
+* Opening the Microsoft Edge browser
+* Accessing the system address
+* Waiting for the page to load
 
 ---
 
-## 📄 Leitura da base de produtos
+## 🔐 Login process
 
-Após o acesso ao sistema, o arquivo CSV é carregado utilizando a biblioteca Pandas.
+The automation automatically fills in the credentials:
 
-Exemplo do fluxo:
+* Username
+* Password
+* Access confirmation
+
+Using keyboard commands through PyAutoGUI.
+
+---
+
+## 📄 Reading the product database
+
+After accessing the system, the CSV file is loaded using the Pandas library.
+
+Example of the flow:
 
 ```
-Arquivo CSV
+CSV file
       ↓
 Pandas
       ↓
-Leitura dos registros
+Reading the records
       ↓
-Preenchimento automático
+Automatic filling
 ```
 
 ---
 
-## 🖱️ Cadastro automático dos produtos
+## 🖱️ Automatic product registration
 
-Para cada linha da base de dados, a automação:
+For each row in the database, the automation:
 
-* Seleciona os campos do formulário
-* Insere o código do produto
-* Preenche marca e categoria
-* Adiciona valores de preço e custo
-* Insere observações quando disponíveis
-* Envia o cadastro
+* Selects the form fields
+* Enters the product code
+* Fills in brand and category
+* Adds price and cost values
+* Enters observations when available
+* Submits the registration
 
-Todo o processo é realizado automaticamente sem necessidade de intervenção manual.
-
----
-
-# 🧠 Tratamentos aplicados
-
-Durante o desenvolvimento foram aplicados alguns cuidados para melhorar a execução:
-
-### ⏱️ Controle de velocidade
-
-Foi utilizado controle de pausas entre ações para evitar que o sistema recebesse comandos antes do carregamento completo.
-
-### 🛡️ Segurança da automação
-
-O PyAutoGUI possui mecanismo de segurança **FailSafe**, permitindo interromper a execução movimentando o mouse para o canto superior esquerdo da tela.
-
-### 🔎 Tratamento de valores vazios
-
-Campos sem informação foram verificados antes do preenchimento, evitando inserir valores inválidos no sistema.
+The entire process is performed automatically without the need for manual intervention.
 
 ---
 
-# 🛠️ Técnicas e recursos utilizados
+# 🧠 Handling applied
+
+During development, some precautions were applied to improve execution:
+
+### ⏱️ Speed control
+
+Pause control between actions was used to prevent the system from receiving commands before fully loading.
+
+### 🛡️ Automation safety
+
+PyAutoGUI has a **FailSafe** safety mechanism, allowing execution to be interrupted by moving the mouse to the top-left corner of the screen.
+
+### 🔎 Handling empty values
+
+Fields without information were checked before filling, avoiding entering invalid values into the system.
+
+---
+
+# 🛠️ Techniques and resources used
 
 * Python
 * PyAutoGUI
 * Pandas
-* Manipulação de arquivos CSV
-* Automação de mouse e teclado
-* Automação de processos repetitivos
-* Controle de fluxo com loops
-* Leitura e processamento de dados
+* CSV file manipulation
+* Mouse and keyboard automation
+* Repetitive process automation
+* Flow control with loops
+* Data reading and processing
 * RPA (Robotic Process Automation)
 
 ---
 
-# 🎥 Demonstração
+# 🎥 Demonstration
 
-Assista ao funcionamento completo da automação:
+Watch the full operation of the automation:
 
 https://youtu.be/8ZJDE36UZGQ
 
 ---
 
-# 📁 Estrutura do repositório
+# 📁 Repository structure
 
 ```
 ├── README.md
@@ -168,48 +168,48 @@ https://youtu.be/8ZJDE36UZGQ
 
 ---
 
-# 🚀 Como executar
+# 🚀 How to run
 
-1. Clone ou baixe o repositório
+1. Clone or download the repository
 
-2. Instale as dependências:
+2. Install the dependencies:
 
 ```bash
 pip install pyautogui pandas
 ```
 
-3. Ajuste o caminho do arquivo `produtos.csv`
+3. Adjust the path of the `produtos.csv` file
 
-4. Execute o arquivo:
+4. Run the file:
 
 ```bash
 python codigo.py
 ```
 
-5. Aguarde a automação realizar o processo automaticamente.
+5. Wait for the automation to perform the process automatically.
 
 ---
 
-# 📌 Observações
+# 📌 Notes
 
-Por utilizar automação baseada em interface gráfica, o funcionamento depende de alguns fatores:
+As it uses automation based on a graphical interface, its operation depends on some factors:
 
-* Resolução da tela
-* Posição dos elementos na página
-* Tempo de carregamento do sistema
-* Alterações no layout da aplicação
+* Screen resolution
+* Position of the elements on the page
+* System loading time
+* Changes in the application's layout
 
-Em ambientes profissionais, esse tipo de automação pode ser evoluído utilizando APIs, Selenium, Playwright ou ferramentas específicas de RPA.
+In professional environments, this type of automation can be evolved using APIs, Selenium, Playwright or specific RPA tools.
 
 ---
 
-# 👤 Sobre mim
+# 👤 About me
 
-Estou em transição de carreira para a área de tecnologia, buscando desenvolver projetos práticos envolvendo dados, automação e desenvolvimento.
+I am transitioning careers into the technology field, seeking to develop practical projects involving data, automation and development.
 
-Este projeto representa uma etapa importante do meu aprendizado, aplicando Python para resolver um problema real: reduzir tarefas repetitivas e aumentar a eficiência de processos.
+This project represents an important stage in my learning, applying Python to solve a real problem: reducing repetitive tasks and increasing process efficiency.
 
-Meu objetivo é continuar evoluindo em análise de dados, automação e desenvolvimento, criando soluções cada vez mais completas.
+My goal is to continue evolving in data analysis, automation and development, creating increasingly complete solutions.
 
 * LinkedIn: [linkedin.com/in/gabriel-almeida-258453364](https://www.linkedin.com/in/gabriel-almeida-258453364)
 * GitHub: [github.com/GabrielJalmeida](https://github.com/GabrielJalmeida)
